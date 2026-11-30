@@ -7,7 +7,11 @@ ntfy() { curl -s -H "Title: $1" -H "Tags: ${3:-mag}" -d "$2" "$NTFY" >/dev/null 
 log() { echo "$(date '+%F %T') $*" >> $D/watch.log; }
 [ -e $D/DONE ] && { systemctl --user disable --now qwen4-watch.timer; exit 0; }
 systemctl --user is-active -q qwen4-bench && { log "bench running"; exit 0; }
-systemctl --user is-active -q round2-stage1 round2-stage2 && { log "round2 running, skip"; exit 0; }
+for u in $(systemctl --user list-units --plain --no-legend 'round*.service' | awk '{print $1}'); do
+  case $(systemctl --user show -p ActiveState --value $u) in active|activating) log "$u running, skip"; exit 0;; esac; done
+# only when an LLM server is up (not in game mode)
+ON=; for u in llama-hq llama-qwen4 llama-qwen llama-qwen-heretic; do systemctl --user is-active -q $u && ON=$u; done
+[ -n "$ON" ] || { log "no LLM unit active (game mode?), skip"; exit 0; }
 
 # repo + quant file pattern (priority: unsloth UD-Q4_K_XL, then official Qwen Q4_K_M)
 FOUND=$(python3 -I - <<'EOF'
@@ -35,5 +39,5 @@ EOF
 )
 if [ -z "$FOUND" ]; then log "not found"; exit 0; fi
 log "found $FOUND"
-[ -e $D/FOUND_NOTIFIED ] || { ntfy "Qwen4-27B is out!" "Found on HF: $FOUND. Starting download + benchmark vs Qwen3.8 (~3h, server :8080 down during tests)." tada; touch $D/FOUND_NOTIFIED; }
+[ -e $D/FOUND_NOTIFIED ] || { ntfy "Qwen4-27B released!" "Found on HF: $FOUND. Starting download + benchmark vs HyperQwen (~3-4h, server :8080 down during the test)." tada; touch $D/FOUND_NOTIFIED; }
 systemd-run --user --unit=qwen4-bench --collect bash $D/bench.sh $FOUND
