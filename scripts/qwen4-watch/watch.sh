@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run by qwen4-watch.timer 3x/day. Looks on Hugging Face for Qwen4-27B:
-#  - W4A16/GPTQ/AWQ safetensors -> qwen4-bench-hq (HyperQwen/vLLM, same engine as production; can switch production)
-#  - GGUF -> qwen4-bench (llama.cpp quality preview, notification only)
+#  - W4A16/GPTQ/AWQ safetensors (for HyperQwen) and GGUF: notification only, no test is started
+#    (bench-hq.sh / bench.sh are run by hand)
 # Also notifies once when the HyperQwen repo mentions Qwen4.
 set -u
 D=~/llm-eval/qwen4
@@ -26,6 +26,12 @@ for c in json.load(sys.stdin):
   [ -n "$HQC" ] && { log "hyperqwen mentions qwen4: $HQC"; ntfy "HyperQwen: Qwen4 support?" "Commit: $HQC" mag; touch $D/HQ_NOTIFIED; }
 fi
 
+# 0) official release on the Qwen account: nothing else counts until it exists
+OFF=$(curl -s -o /dev/null -w "%{http_code}" -m 30 https://huggingface.co/api/models/Qwen/Qwen4-27B)
+[ "$OFF" = 200 ] || { log "official Qwen/Qwen4-27B not found ($OFF)"; exit 0; }
+[ -e $D/OFFICIAL_NOTIFIED ] || { ntfy "Official Qwen4-27B released" "https://huggingface.co/Qwen/Qwen4-27B
+No test started. You will also be notified when W4A16 (HyperQwen) and GGUF versions appear." tada; touch $D/OFFICIAL_NOTIFIED; log "official release found"; }
+
 # 1) W4A16 safetensors for HyperQwen (preferred path: decides production)
 if [ ! -e $D/DONE_HQ ]; then
   W=$(python3 -I - <<'EOF'
@@ -49,18 +55,13 @@ if best: print(best[1])
 EOF
 )
   if [ -n "$W" ]; then
-    log "found W4A16 $W"
-    T=$(curl -sf -m 30 "https://ghcr.io/token?scope=repository:syv-ai/hyperqwen:pull" | python3 -I -c "import json,sys;print(json.load(sys.stdin)['token'])" 2>/dev/null)
-    HEAD=$(curl -sf -m 30 "https://api.github.com/repos/syv-ai/HyperQwen/commits?per_page=1" | python3 -I -c "import json,sys;print(json.load(sys.stdin)[0]['sha'][:7])" 2>/dev/null)
-    TAGS=$(curl -sf -m 30 -H "Authorization: Bearer $T" "https://ghcr.io/v2/syv-ai/hyperqwen/tags/list?n=1000" 2>/dev/null)
-    IMG=ghcr.io/syv-ai/hyperqwen:latest; echo "$TAGS" | grep -q "\"sha-$HEAD\"" && IMG=ghcr.io/syv-ai/hyperqwen:sha-$HEAD
-    docker pull -q $IMG >> $D/dl-hq.log 2>&1 || { log "pull $IMG failed"; exit 0; }
-    [ -e $D/W_NOTIFIED ] || { ntfy "Qwen4-27B W4A16 released!" "Found on HF: $W. Testing on HyperQwen ($IMG): context, ChartQA, speed, BFCL x2 (~3h, server :8080 down)." tada; touch $D/W_NOTIFIED; }
-    systemd-run --user --unit=qwen4-bench-hq --collect -E IMG=$IMG bash $D/bench-hq.sh "$W"
-    exit 0
+    log "found W4A16 $W (notify only)"
+    [ -e $D/W_NOTIFIED ] || { ntfy "Qwen4-27B W4A16 found" "Official Qwen/Qwen4-27B repo present. Quantization for HyperQwen: https://huggingface.co/$W
+No test started." tada; touch $D/W_NOTIFIED; }
+    touch $D/DONE_HQ
   fi
 fi
-[ -e $D/DONE ] && { log "W4A16 not found yet (GGUF preview done)"; exit 0; }
+[ -e $D/DONE ] && { log "W4A16 not found yet (GGUF already notified)"; exit 0; }
 
 # 2) GGUF preview on llama.cpp
 # repo + quant file pattern (priority: unsloth UD-Q4_K_XL, then official Qwen Q4_K_M)
@@ -88,6 +89,7 @@ for repo in cands:
 EOF
 )
 if [ -z "$FOUND" ]; then log "not found"; exit 0; fi
-log "found $FOUND"
-[ -e $D/FOUND_NOTIFIED ] || { ntfy "Qwen4-27B released!" "Found on HF: $FOUND. Quality preview on llama.cpp vs HyperQwen (~3-4h, server :8080 down during the test). Production changes only through the W4A16 version." tada; touch $D/FOUND_NOTIFIED; }
-systemd-run --user --unit=qwen4-bench --collect bash $D/bench.sh $FOUND
+log "found $FOUND (notify only)"
+[ -e $D/FOUND_NOTIFIED ] || { ntfy "Qwen4-27B GGUF found" "Official Qwen/Qwen4-27B repo present. GGUF: https://huggingface.co/${FOUND%% *} (${FOUND##* })
+No test started." tada; touch $D/FOUND_NOTIFIED; }
+touch $D/DONE
