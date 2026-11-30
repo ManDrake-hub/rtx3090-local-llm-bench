@@ -2,7 +2,7 @@
 # Qwen4-27B GGUF (llama.cpp) vs production HyperQwen (Qwen3.8-27B W4A16 on vLLM, unit llama-hq). Args: <hf_repo> <quant_pattern>
 # Download, llama.cpp support check (rebuild separate llama.cpp if needed), MTP check, max ctx validated by the agentic
 # stress test, speed (sbench, same metric as HyperQwen), HumanEval+refusals, BFCL.
-# Swap production to a new unit llama-qwen4 only if BFCL >= HQ+2 and HumanEval >= base-1; HyperQwen stays selectable.
+# Quality preview only by default; with AUTOSWAP=1 swaps production to a new unit llama-qwen4 (BFCL >= HQ+2, HumanEval >= base-1).
 # Restore the previously active server always.
 # On transient failure (no llama.cpp support yet) exits without DONE -> watcher retries next check.
 set -u
@@ -164,7 +164,13 @@ touch $D/DONE
 SUMMARY="BFCL: Qwen4 $BN/123 vs HyperQwen $BO/123
 HumanEval: Qwen4 $HE vs Qwen3.8 $HO | refusals Qwen4 $RF/12
 Codegen speed: Qwen4 ${TG:-?} vs HyperQwen $HQ_TG | ctx max $BEST vs $HQ_CTX"
-if [ "$BN" -ge $((BO + 2)) ] && [ "$HE" -ge $((HO - 1)) ]; then
+# GGUF on llama.cpp is a quick quality preview: production switches only through bench-hq.sh (same engine).
+# AUTOSWAP=1 restores the old behaviour (switch to llama.cpp Qwen4 when BFCL >= HQ+2 and HumanEval >= base-1).
+if [ "${AUTOSWAP:-0}" != 1 ]; then
+  log "preview only (AUTOSWAP=0)"
+  ntfy "Qwen4 GGUF: quality preview" "$SUMMARY
+Production unchanged. Switching only through the W4A16 version on HyperQwen (tested automatically when released)."
+elif [ "$BN" -ge $((BO + 2)) ] && [ "$HE" -ge $((HO - 1)) ]; then
   PCTX=$BEST; [ $PCTX -gt 262144 ] && PCTX=262144
   cp "$TPL" "$UNIT"
   sed -i -E \

@@ -44,10 +44,17 @@ class H(BaseHTTPRequestHandler):
         if stream and code == 200:
             self.send_response(code)
             self.send_header('Content-Type', 'text/event-stream'); self.send_header('Transfer-Encoding', 'chunked'); self.end_headers()
+            buf = b''
             while True:
                 c = r.read1(65536)
                 if not c: break
+                buf += c
+                if b'\n' not in buf: continue
+                c, _, buf = buf.rpartition(b'\n'); c += b'\n'
+                # same field name as llama-server for streamed thinking
+                c = c.replace(b'"delta":{"reasoning":', b'"delta":{"reasoning_content":')
                 self.wfile.write(b'%x\r\n%s\r\n' % (len(c), c)); self.wfile.flush()
+            if buf: self.wfile.write(b'%x\r\n%s\r\n' % (len(buf), buf)); self.wfile.flush()
             self.wfile.write(b'0\r\n\r\n'); return
         data = r.read()
         if code == 200 and self.path.endswith('/chat/completions'):
