@@ -1,0 +1,15 @@
+# 2026-11-30 04:28:16 stage 4 start (was llama-qwen)
+# 2026-11-30 04:31:08 hq-dflash2-long up max_len=131072 vram=21564 MiB power_limit=350.00 W
+# 2026-11-30 04:32:58 hq-dflash2-long chartqa relaxed_acc=165/200
+# 2026-11-30 04:36:55 stress hq-dflash2-long rc=0 PASS ctx=131072 max_prompt=121552 minfree=2018 pid=2026-11-30T03:28:25.161601865Z/0
+# 2026-11-30 04:36:55 vision answer: ['\n\nRed'] tool answer: [{'path': 'main.py'}] 
+# 2026-11-30 05:11:20 bfcl r3-hq-dflash2-long-1 rc=0 Mean: 0.846
+# 2026-11-30 05:44:43 bfcl r3-hq-dflash2-long-2 rc=0 Mean: 0.829
+# 2026-11-30 14:31:56 SKIP: no LLM unit active
+# 2026-11-30 14:32:40 stage 4 start (was llama-qwen)
+# 2026-11-30 14:34:16 hq-dflash2-long up max_len=131072 vram=21562 MiB power_limit=350.00 W
+# 2026-11-30 14:36:05 hq-dflash2-long chartqa relaxed_acc=165/200
+# 2026-11-30 14:40:01 stress hq-dflash2-long rc=0 PASS ctx=131072 max_prompt=121552 minfree=2020 pid=2026-11-30T13:32:49.124226869Z/0
+# 2026-11-30 14:40:01 vision answer: ['\n\nRed'] tool answer: [{'path': 'main.py'}] 
+# 2026-11-30 20:19:06 tbench2 r3-hq-dflash2-long rc=0 Mean: 0.571
+# 2026-11-30 20:19:10 stage 4 DONE

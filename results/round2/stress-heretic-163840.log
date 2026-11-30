@@ -1,0 +1,47 @@
+start pid=910762 free=590
+ok cold-90k: prompt=85115 out=39 94s free=492 minfree=492
+ok turn1: prompt=89526 out=58 8s free=492 minfree=492
+ok turn2: prompt=89624 out=82 2s free=492 minfree=492
+ok turn3: prompt=90606 out=39 2s free=492 minfree=492
+ok turn4: prompt=94707 out=39 7s free=492 minfree=492
+ok turn5: prompt=98704 out=38 7s free=492 minfree=492
+ok side: prompt=3028 out=120 6s free=492 minfree=486
+ok back-to-long: prompt=98704 out=39 3s free=492 minfree=486
+ok turn6: prompt=99070 out=39 1s free=492 minfree=486
+ok turn7: prompt=105794 out=41 12s free=492 minfree=486
+ok turn8: prompt=106791 out=1000 20s free=492 minfree=486
+ok turn9: prompt=111095 out=39 8s free=492 minfree=486
+ok turn10: prompt=112027 out=40 3s free=492 minfree=486
+ok side: prompt=108 out=120 4s free=492 minfree=486
+ok back-to-long: prompt=112027 out=45 3s free=492 minfree=486
+ok turn11: prompt=112346 out=39 1s free=492 minfree=486
+ok turn12: prompt=112459 out=39 1s free=492 minfree=486
+ok turn13: prompt=116825 out=57 9s free=492 minfree=486
+ok turn14: prompt=117932 out=39 3s free=492 minfree=486
+ok turn15: prompt=118961 out=45 3s free=492 minfree=486
+ok side: prompt=106 out=120 2s free=492 minfree=486
+ok back-to-long: prompt=118961 out=39 152s free=492 minfree=486
+ok turn16: prompt=123480 out=43 9s free=492 minfree=486
+ok turn17: prompt=123757 out=600 13s free=492 minfree=486
+ok turn18: prompt=124066 out=38 1s free=492 minfree=486
+ok turn19: prompt=126374 out=39 5s free=492 minfree=486
+ok turn20: prompt=132599 out=64 14s free=492 minfree=486
+ok side: prompt=2672 out=120 7s free=492 minfree=486
+ok back-to-long: prompt=132599 out=56 4s free=492 minfree=486
+ok turn21: prompt=136866 out=39 10s free=492 minfree=486
+ok turn22: prompt=138051 out=48 4s free=492 minfree=486
+ok turn23: prompt=142900 out=39 11s free=492 minfree=486
+ok turn24: prompt=147831 out=1000 31s free=492 minfree=486
+ok turn25: prompt=147936 out=64 3s free=492 minfree=486
+ok side: prompt=1026 out=120 6s free=492 minfree=484
+ok back-to-long: prompt=147936 out=39 208s free=492 minfree=484
+ok turn26: prompt=150674 out=41 7s free=492 minfree=484
+ok turn27: prompt=150785 out=39 1s free=492 minfree=484
+ok turn28: prompt=153530 out=39 7s free=492 minfree=484
+ok turn29: prompt=154537 out=39 3s free=492 minfree=484
+ok vision: prompt=134 out=65 5s free=492 minfree=484
+vision answer: ['Red']
+ok tool: prompt=319 out=47 1s free=492 minfree=484
+tool answer: [{'path': 'main.py'}]
+ok final-long: prompt=154537 out=39 4s free=492 minfree=484
+PASS ctx=163840 max_prompt=154537 minfree=484 pid=910762

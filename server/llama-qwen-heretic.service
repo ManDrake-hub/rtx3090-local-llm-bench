@@ -12,7 +12,7 @@ ExecStart=/bin/sh -c 'exec %h/llama.cpp-prod/build-fa/bin/llama-server \
   --alias qwen3.8-27b-heretic \
   --host 0.0.0.0 --port 8080 \
   --api-key "$(cat %h/.config/llama/api-key)" \
-  -ngl 99 -fa on -c 172032 -np 1 \
+  -ngl 99 -fa on -c 163840 -np 1 \
   -ctk q8_0 -ctv q4_0 \
   -md %h/models/dflash/Qwen3.8-27B-DFlash2-Q4_K_M.gguf -ngld 99 \
   --spec-type draft-dflash2,ngram-mod --spec-draft-n-max 7 \

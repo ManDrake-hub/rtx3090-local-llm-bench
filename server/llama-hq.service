@@ -1,0 +1,16 @@
+[Unit]
+Description=HyperQwen (vLLM) Qwen3.8-27B W4A16 + DFlash2, vision, LAN :8080
+After=network-online.target docker.service
+
+[Service]
+Type=simple
+ExecStartPre=/bin/sh -c 'for i in $(seq 1 60); do [ -e /dev/nvidia-uvm ] && nvidia-smi -L >/dev/null 2>&1 && sleep 3 && exit 0; sleep 2; done; exit 1'
+ExecStart=/bin/bash %h/llm-eval/round2/hq/hq-prod.sh
+ExecStopPost=/bin/sh -c 'docker rm -f hq-prod >/dev/null 2>&1; pkill -f "hq/[p]rod-adapter.py"; true'
+TimeoutStartSec=60
+TimeoutStopSec=60
+Restart=on-failure
+RestartSec=20
+
+[Install]
+WantedBy=default.target

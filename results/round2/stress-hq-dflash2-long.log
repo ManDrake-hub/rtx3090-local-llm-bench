@@ -1,0 +1,31 @@
+start pid=2026-11-30T13:32:49.124226869Z/0 free=2280
+ok cold-90k: prompt=85115 out=38 97s free=2020 minfree=2020
+ok turn1: prompt=89526 out=39 8s free=2020 minfree=2020
+ok turn2: prompt=89624 out=45 2s free=2020 minfree=2020
+ok turn3: prompt=90606 out=44 4s free=2020 minfree=2020
+ok turn4: prompt=94707 out=64 9s free=2020 minfree=2020
+ok turn5: prompt=98704 out=64 9s free=2020 minfree=2020
+ok side: prompt=3028 out=120 3s free=2020 minfree=2020
+ok back-to-long: prompt=98704 out=200 4s free=2020 minfree=2020
+ok turn6: prompt=99070 out=61 2s free=2020 minfree=2020
+ok turn7: prompt=105794 out=86 13s free=2020 minfree=2020
+ok turn8: prompt=106791 out=1000 20s free=2020 minfree=2020
+ok turn9: prompt=111095 out=41 9s free=2020 minfree=2020
+ok turn10: prompt=112027 out=46 3s free=2020 minfree=2020
+ok side: prompt=108 out=120 1s free=2020 minfree=2020
+ok back-to-long: prompt=112027 out=67 1s free=2020 minfree=2020
+ok turn11: prompt=112346 out=55 2s free=2020 minfree=2020
+ok turn12: prompt=112459 out=600 9s free=2020 minfree=2020
+ok turn13: prompt=116825 out=39 9s free=2020 minfree=2020
+ok turn14: prompt=117932 out=1000 16s free=2020 minfree=2020
+ok turn15: prompt=118961 out=46 3s free=2020 minfree=2020
+ok side: prompt=106 out=120 1s free=2020 minfree=2020
+ok back-to-long: prompt=118961 out=46 1s free=2020 minfree=2020
+ok turn16: prompt=121144 out=44 5s free=2020 minfree=2020
+ok turn17: prompt=121552 out=54 3s free=2020 minfree=2020
+ok vision: prompt=134 out=52 1s free=2020 minfree=2020
+vision answer: ['\n\nRed']
+ok tool: prompt=319 out=42 0s free=2020 minfree=2020
+tool answer: [{'path': 'main.py'}]
+ok final-long: prompt=121552 out=60 2s free=2020 minfree=2020
+PASS ctx=131072 max_prompt=121552 minfree=2020 pid=2026-11-30T13:32:49.124226869Z/0

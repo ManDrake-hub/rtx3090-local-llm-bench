@@ -7,6 +7,7 @@ ntfy() { curl -s -H "Title: $1" -H "Tags: ${3:-mag}" -d "$2" "$NTFY" >/dev/null 
 log() { echo "$(date '+%F %T') $*" >> $D/watch.log; }
 [ -e $D/DONE ] && { systemctl --user disable --now qwen4-watch.timer; exit 0; }
 systemctl --user is-active -q qwen4-bench && { log "bench running"; exit 0; }
+systemctl --user is-active -q round2-stage1 round2-stage2 && { log "round2 running, skip"; exit 0; }
 
 # repo + quant file pattern (priority: unsloth UD-Q4_K_XL, then official Qwen Q4_K_M)
 FOUND=$(python3 -I - <<'EOF'

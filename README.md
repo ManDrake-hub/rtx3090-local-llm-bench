@@ -3,7 +3,7 @@
 Benchmarks and server tuning for running coding and agentic LLMs on **one RTX 3090 (24 GB)**.
 The goal was practical: pick the best model and configuration for a home `llama-server` that
 serves coding agents over the OpenAI and Anthropic Messages APIs. Everything here was measured on the
-same machine between November 4 and November 23, 2026.
+same machine between November 4 and November 30, 2026.
 
 **TL;DR**
 - **Qwen3.8-27B is the best all-rounder on 24 GB.** It led the tool-calling benchmark (BFCL) with 102/123
@@ -14,6 +14,8 @@ same machine between November 4 and November 23, 2026.
 - **Do not trust a single "fill the context" test.** A context size that passed one long request crashed under real
   multi-turn agent traffic (CUDA OOM in `cudaGraphInstantiate`). Keep at least 300 MiB of VRAM free at runtime.
 - **Inkling-2-Mini on vLLM (HyperInkling) is 2.5-3.5x faster than Qwen** at long context, but scores lower on BFCL (95 vs 102).
+- **The production server is now Qwen3.8-27B on vLLM (HyperQwen), not llama.cpp.** Same base model, W4A16 weights:
+  BFCL 103 vs 100.3, Terminal-Bench subset 8/14 vs 6/14, about 1.6x the decode speed, 163k context with vision.
 
 ## Hardware and software
 
@@ -22,7 +24,7 @@ same machine between November 4 and November 23, 2026.
 | GPU | RTX 3090 24 GB, PCIe 4.0 x16 (an x4 link was seen on Nov 4 and later fixed; with the model fully on GPU this mainly affects load times) |
 | CPU / RAM | i9-12900K, 32 GB DDR5-6000 |
 | OS | Ubuntu 24.04 |
-| Inference | llama.cpp (several builds, commits noted in the logs), vLLM via HyperInkling 0.1.2 for Inkling |
+| Inference | llama.cpp (several builds, commits noted in the logs), vLLM via HyperInkling 0.1.2 for Inkling and HyperQwen (`sha-3d6c954`) for Qwen, NInfer-all |
 | Agent harness | [Harbor](https://github.com/laude-institute/harbor) with the `terminus-2` agent |
 
 ## Results
@@ -103,6 +105,34 @@ The llama.cpp Inkling columns use `mtptest.py` with thinking off, so they are no
 On llama.cpp, Inkling needs `-ub 128`: with the default micro-batch the attention-bias compute buffer does not fit even at 65k.
 HyperInkling ran in an isolated container: internal network only, all capabilities dropped, weights mounted read-only.
 
+### 5. Qwen3.8-27B: llama.cpp vs HyperQwen, GSQ-RCO and NInfer (Nov 24-30)
+
+All configurations below run with vision enabled. Context limits come from the multi-turn stress test
+(Anthropic Messages API, tools and an image, at least 300 MiB of VRAM left). BFCL is tasks passed out of 123,
+averaged over runs. Decode speed is from the streaming benchmark with thinking on.
+
+| Configuration | BFCL | TB2 subset (14) | ChartQA (200) | Max context | tg at ~0 / 30k / 95k |
+|---|---|---|---|---|---|
+| UD-Q4_K_XL, llama.cpp, KV q8/q4, DFlash2 (previous production) | 100.3 (3 runs) | 6 | 164 | 147456 | ~75 / - / - |
+| Heretic (abliterated) Q4_K_M, same setup | 94.7 (3 runs) | - | 164 | 163840 | - |
+| **HyperQwen** W4A16 AutoRound, vLLM, fp8 KV, DFlash2 | **103.0** (2 runs) | **8** | 165 | **163840** | **122 / 96 / 83** |
+| GSQ-RCO IQ3_S (12.1 GB), llama.cpp, KV q8/q4, DFlash2 | 97.7 (3 runs) | - | 160 | 262144 | 80 / 61 / 55 |
+| GSQ-RCO IQ3_S, NInfer, rk8v4 KV, DFlash2 | 95 (1 run) | - | - | 262144 | 102 / 99 / 75 |
+
+- **HyperQwen** ships with a fixed 5.2 GiB KV pool and a 131k limit for this profile. Raising the pool to 6.6 GiB
+  (`KV_MEM`) and `MAX_LEN` to 163840 passed the stress test with 598 MiB free. The image already keeps the vision
+  encoder in CPU memory, so there was nothing to gain there.
+- **GSQ-RCO** (ISTA-DASLab) saves about 5.5 GB of weights and reaches 262k context, but loses about 2.6 BFCL tasks
+  against UD-Q4. DSpark drafting was slower than DFlash2 and needed about 3 GB more VRAM.
+- **NInfer** had the fastest prefill (a 95k prompt in 75 s, vs 109 s on HyperQwen) and held 262k context,
+  but its BFCL score was the lowest, so the run was cut short.
+- Multi-needle recall (8 needles x 3 trials) was 24/24 up to 64k wherever it ran (it was skipped on NInfer); GSQ on llama.cpp
+  kept 24/24 up to 254k. Results above 100k vary with the run and engine, see `results/round2/summary.md`.
+- The previous BFCL figure of 102 for Qwen Q4 (section 1) used an MTP drafter and KV q8/q8; with KV q8/q8 and DFlash2 it was 97.5.
+
+HyperQwen runs as `server/llama-hq.service`: the container sits on an internal Docker network with no published ports
+and all capabilities dropped, and `scripts/round2/hq/prod-adapter.py` exposes it on port 8080 with an API key.
+
 ## Method
 
 - **HumanEval:** 164 problems, one sample each, thinking on, temperature 0.6. Code runs in
@@ -114,6 +144,8 @@ HyperInkling ran in an isolated container: internal network only, all capabiliti
 - **Speed:** `llama-bench` for screening. Then real streaming requests with code, chat and file-edit prompts at
   0, 32k and 100k tokens of context, each with a unique nonce so the prefix cache is never hit.
 - **Context limits:** server start, then a fill test, then (from November 23) the multi-turn stress test.
+- **Vision and recall (section 5):** 200 ChartQA test samples scored with relaxed accuracy (`scripts/round2/vision.py`),
+  and a multi-needle recall test with 8 needles in source code at several depths, thinking off (`scripts/round2/niah.py`).
 
 ## Limitations
 
@@ -133,6 +165,7 @@ HyperInkling ran in an isolated container: internal network only, all capabiliti
 | `results/models/<model>/` | `bench.json` (llama-bench), `humaneval.jsonl` (answers and pass/fail), `refusals.jsonl` (flags only) |
 | `results/tuning/` | Speed, context and drafter sweeps |
 | `results/stress/`, `results/inkling/` | Stress-test logs; Inkling, DSpark and HyperInkling runs |
+| `results/round2/` | Section 5: run logs, ChartQA answers, stress logs and `summary.md` |
 | `agentic/tasks.csv` | Every BFCL and Terminal-Bench task outcome per model |
 | `scripts/` | The scripts as they were run (they assume a `~/llm-eval` working directory) |
 | `server/` | Production systemd units and a Qwen chat template patched for Anthropic Messages clients: mid-conversation system messages and `tool_reference` blocks |
@@ -152,5 +185,5 @@ Notifications in the scripts use an optional [ntfy](https://ntfy.sh) server, set
 
 Scripts and results in this repository: MIT (see `LICENSE`).
 Benchmarks used: HumanEval (OpenAI, MIT), Berkeley Function Calling Leaderboard (Apache-2.0),
-Terminal-Bench (Apache-2.0). Inference: llama.cpp (MIT), vLLM (Apache-2.0).
+Terminal-Bench (Apache-2.0), ChartQA. Inference: llama.cpp (MIT), vLLM (Apache-2.0), HyperQwen, NInfer-all.
 Models belong to their respective authors and licenses.

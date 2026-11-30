@@ -5,7 +5,7 @@ import base64, glob, json, os, random, struct, subprocess, sys, threading, time,
 
 CTX = int(sys.argv[1])
 KEY = open(os.path.expanduser('~/.config/llama/api-key')).read().strip()
-URL = 'http://127.0.0.1:8080/v1/messages'
+URL = os.environ.get('STRESS_URL', 'http://127.0.0.1:8080/v1/messages')
 random.seed(7)
 SRC = ''.join(open(f, errors='ignore').read() for f in sorted(glob.glob(os.path.expanduser('~/llama.cpp-prod/src/*.cpp'))))
 pos = 0
@@ -14,7 +14,13 @@ TOOLS = [{'name': 'read_file', 'description': 'Read a file', 'input_schema': {
 
 
 def pid():
-    return subprocess.run(['systemctl', '--user', 'show', 'llama-qwen', '-p', 'MainPID', '--value'],
+    u = os.environ.get('UNIT', 'llama-qwen')
+    if u.startswith('pid:'):
+        return u if os.path.exists('/proc/' + u[4:]) else 'dead'
+    if u.startswith('docker:'):
+        return subprocess.run(['docker', 'inspect', '-f', '{{.State.StartedAt}}/{{.RestartCount}}', u[7:]],
+                              capture_output=True, text=True).stdout.strip()
+    return subprocess.run(['systemctl', '--user', 'show', u, '-p', 'MainPID', '--value'],
                           capture_output=True, text=True).stdout.strip()
 
 
@@ -65,7 +71,7 @@ def call(msgs, label, max_tokens=500, tools=True):
         print(f'FAIL {label}: PID changed', flush=True)
         sys.exit(1)
     u = r['usage']
-    tot = u.get('input_tokens', 0) + u.get('cache_read_input_tokens', 0) + u.get('cache_creation_input_tokens', 0)
+    tot = (u.get('input_tokens') or 0) + (u.get('cache_read_input_tokens') or 0) + (u.get('cache_creation_input_tokens') or 0)
     print(f'ok {label}: prompt={tot} out={u["output_tokens"]} {time.time() - t:.0f}s free={free()} minfree={minfree}', flush=True)
     return r, tot
 

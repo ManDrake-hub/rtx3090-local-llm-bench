@@ -1,0 +1,79 @@
+# 2026-11-25 03:45:19 stage 3 start (was llama-qwen-heretic)
+# 2026-11-25 03:48:15 hq-dflash2-fast up max_len=65536 vram=22462 MiB power_limit=350.00 W
+hq-dflash2-fast-think	codegen	depth=114	ttft=0.17s	pp=683	tg=169.0	n=1200
+hq-dflash2-fast-think	chat	depth=119	ttft=0.14s	pp=847	tg=132.4	n=1200
+hq-dflash2-fast-think	edit	depth=2470	ttft=2.11s	pp=1169	tg=140.2	n=1200
+hq-dflash2-fast-think	codegen	depth=30687	ttft=27.20s	pp=1128	tg=89.8	n=1200
+hq-dflash2-fast-nothink	streams=1	depth~0	aggregate_tg=244.9	per_stream=[244.6]	wall=4s
+hq-dflash2-fast-nothink	streams=1	depth~30000	aggregate_tg=202.0	per_stream=[201.8]	wall=30s
+hq-dflash2-fast	depth=17443	trial=0	recall=8/8	extra=0	15s
+hq-dflash2-fast	depth=14964	trial=1	recall=8/8	extra=0	13s
+hq-dflash2-fast	depth=47254	trial=2	recall=8/8	extra=0	45s
+# hq-dflash2-fast depth~16000 recall=24/24
+hq-dflash2-fast	depth=29258	trial=0	recall=8/8	extra=0	27s
+hq-dflash2-fast	depth=61699	trial=1	recall=8/8	extra=0	62s
+hq-dflash2-fast	depth=30631	trial=2	recall=8/8	extra=0	28s
+# hq-dflash2-fast depth~32000 recall=24/24
+hq-dflash2-fast	depth=59280	trial=0	recall=8/8	extra=0	60s
+hq-dflash2-fast	depth=58620	trial=1	recall=8/8	extra=0	59s
+hq-dflash2-fast	depth=55987	trial=2	recall=8/8	extra=0	56s
+# hq-dflash2-fast depth~60000 recall=24/24
+# 2026-11-25 04:26:19 bfcl r2-hq-dflash2-fast rc=0 Mean: 0.846
+# 2026-11-25 04:29:01 hq-mtp-long up max_len=150000 vram=22520 MiB power_limit=350.00 W
+hq-mtp-long-think	codegen	depth=113	ttft=0.16s	pp=687	tg=115.1	n=1200
+hq-mtp-long-think	chat	depth=118	ttft=0.14s	pp=871	tg=101.1	n=1200
+hq-mtp-long-think	edit	depth=2469	ttft=1.92s	pp=1283	tg=115.9	n=1200
+hq-mtp-long-think	codegen	depth=30686	ttft=28.50s	pp=1077	tg=102.5	n=1200
+hq-mtp-long-think	codegen	depth=95640	ttft=111.25s	pp=860	tg=89.8	n=1200
+hq-mtp-long-nothink	streams=1	depth~0	aggregate_tg=149.0	per_stream=[148.9]	wall=7s
+hq-mtp-long-nothink	streams=1	depth~30000	aggregate_tg=136.4	per_stream=[136.3]	wall=33s
+hq-mtp-long	depth=17443	trial=0	recall=8/8	extra=0	16s
+hq-mtp-long	depth=14964	trial=1	recall=8/8	extra=0	13s
+hq-mtp-long	depth=47254	trial=2	recall=8/8	extra=0	47s
+# hq-mtp-long depth~16000 recall=24/24
+hq-mtp-long	depth=29258	trial=0	recall=8/8	extra=0	27s
+hq-mtp-long	depth=61699	trial=1	recall=8/8	extra=0	64s
+hq-mtp-long	depth=30631	trial=2	recall=8/8	extra=0	29s
+# hq-mtp-long depth~32000 recall=24/24
+hq-mtp-long	depth=60044	trial=0	recall=8/8	extra=0	63s
+hq-mtp-long	depth=60381	trial=1	recall=8/8	extra=0	64s
+hq-mtp-long	depth=59800	trial=2	recall=8/8	extra=0	63s
+# hq-mtp-long depth~64000 recall=24/24
+hq-mtp-long	depth~100000	trial=0	FAIL <HTTPError 400: 'Bad Request'>
+hq-mtp-long	depth=99009	trial=1	recall=8/8	extra=0	119s
+hq-mtp-long	depth=92544	trial=2	recall=8/8	extra=0	109s
+# hq-mtp-long depth~100000 recall=16/24
+hq-mtp-long	depth=134740	trial=0	recall=8/8	extra=0	180s
+hq-mtp-long	depth=130554	trial=1	recall=8/8	extra=0	172s
+hq-mtp-long	depth=134938	trial=2	recall=8/8	extra=0	180s
+# hq-mtp-long depth~142000 recall=24/24
+# 2026-11-25 05:26:54 bfcl r2-hq-mtp-long rc=0 Mean: 0.821
+# 2026-11-25 05:29:30 hq-dflash2-long up max_len=131072 vram=21524 MiB power_limit=350.00 W
+hq-dflash2-long-think	codegen	depth=114	ttft=0.16s	pp=720	tg=122.5	n=1200
+hq-dflash2-long-think	chat	depth=119	ttft=0.15s	pp=783	tg=116.5	n=1200
+hq-dflash2-long-think	edit	depth=2470	ttft=2.01s	pp=1228	tg=133.7	n=1200
+hq-dflash2-long-think	codegen	depth=30687	ttft=27.37s	pp=1121	tg=96.1	n=1200
+hq-dflash2-long-think	codegen	depth=95641	ttft=109.38s	pp=874	tg=83.1	n=1200
+hq-dflash2-long-nothink	streams=1	depth~0	aggregate_tg=245.6	per_stream=[245.4]	wall=4s
+hq-dflash2-long-nothink	streams=1	depth~30000	aggregate_tg=200.7	per_stream=[200.5]	wall=31s
+hq-dflash2-long	depth=17443	trial=0	recall=8/8	extra=0	15s
+hq-dflash2-long	depth=14964	trial=1	recall=8/8	extra=0	13s
+hq-dflash2-long	depth=47254	trial=2	recall=8/8	extra=0	46s
+# hq-dflash2-long depth~16000 recall=24/24
+hq-dflash2-long	depth=29258	trial=0	recall=8/8	extra=0	27s
+hq-dflash2-long	depth=61699	trial=1	recall=8/8	extra=0	64s
+hq-dflash2-long	depth=30631	trial=2	recall=8/8	extra=0	28s
+# hq-dflash2-long depth~32000 recall=24/24
+hq-dflash2-long	depth=60044	trial=0	recall=8/8	extra=0	62s
+hq-dflash2-long	depth=60381	trial=1	recall=8/8	extra=0	62s
+hq-dflash2-long	depth=59800	trial=2	recall=8/8	extra=0	62s
+# hq-dflash2-long depth~64000 recall=24/24
+hq-dflash2-long	depth~100000	trial=0	FAIL <HTTPError 400: 'Bad Request'>
+hq-dflash2-long	depth=99009	trial=1	recall=8/8	extra=0	116s
+hq-dflash2-long	depth=92544	trial=2	recall=8/8	extra=0	106s
+# hq-dflash2-long depth~100000 recall=16/24
+hq-dflash2-long	depth~123072	trial=0	FAIL <HTTPError 400: 'Bad Request'>
+hq-dflash2-long	depth=113960	trial=1	recall=8/8	extra=0	140s
+hq-dflash2-long	depth=113537	trial=2	recall=8/8	extra=0	140s
+# hq-dflash2-long depth~123072 recall=16/24
+# 2026-11-25 05:48:05 stage 3 DONE

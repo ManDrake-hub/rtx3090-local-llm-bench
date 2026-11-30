@@ -14,7 +14,7 @@ TOOLS = [{'name': 'read_file', 'description': 'Read a file', 'input_schema': {
 
 
 def pid():
-    return subprocess.run(['systemctl', '--user', 'show', 'llama-qwen', '-p', 'MainPID', '--value'],
+    return subprocess.run(['systemctl', '--user', 'show', os.environ.get('UNIT', 'llama-qwen'), '-p', 'MainPID', '--value'],
                           capture_output=True, text=True).stdout.strip()
 
 

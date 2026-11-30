@@ -1,0 +1,175 @@
+# 2026-11-29 21:35:02 start (was llama-qwen) prod=80325823d next=f6d944f6d
+# 2026-11-29 21:35:16 up llama.cpp-prod Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf none c=131072 np=1 kv=q4_0 vram=15398 MiB
+gsq-prod-none	codegen	depth=112	ttft=0.44s	pp=257	tg=46.2	n=1200
+gsq-prod-none	chat	depth=117	ttft=0.26s	pp=457	tg=45.8	n=1200
+gsq-prod-none	edit	depth=2468	ttft=1.82s	pp=1353	tg=44.6	n=1200
+gsq-prod-none	codegen	depth=30685	ttft=24.23s	pp=1266	tg=37.1	n=1200
+gsq-prod-none	codegen	depth=95639	ttft=102.00s	pp=938	tg=26.6	n=1200
+gsq-prod-none-nothink	streams=1	depth~0	aggregate_tg=45.2	per_stream=[45.1]	wall=23s
+# 2026-11-29 21:40:25 speed gsq-prod-none mean_tg=39,6
+# 2026-11-29 21:40:33 up llama.cpp-prod Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf dflash2 c=131072 np=1 kv=q4_0 vram=18314 MiB
+gsq-prod-dflash2	codegen	depth=114	ttft=0.36s	pp=316	tg=79.9	n=1200
+gsq-prod-dflash2	chat	depth=119	ttft=0.24s	pp=504	tg=70.2	n=1200
+gsq-prod-dflash2	edit	depth=2470	ttft=1.87s	pp=1321	tg=79.8	n=1200
+gsq-prod-dflash2	codegen	depth=30687	ttft=24.61s	pp=1247	tg=60.5	n=1200
+gsq-prod-dflash2	codegen	depth=95641	ttft=102.69s	pp=931	tg=55.4	n=1200
+gsq-prod-dflash2-nothink	streams=1	depth~0	aggregate_tg=133.5	per_stream=[133.3]	wall=8s
+# gsq-prod-dflash2 acceptance = 0.63900
+# 2026-11-29 21:44:20 speed gsq-prod-dflash2 mean_tg=68,6
+# 2026-11-29 21:44:29 up llama.cpp-prod Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf dspark-e c=131072 np=1 kv=q4_0 vram=21564 MiB
+gsq-prod-dspark-e	codegen	depth=114	ttft=0.36s	pp=317	tg=67.7	n=1200
+gsq-prod-dspark-e	chat	depth=119	ttft=0.23s	pp=508	tg=54.2	n=1200
+gsq-prod-dspark-e	edit	depth=2470	ttft=1.85s	pp=1333	tg=61.5	n=1200
+gsq-prod-dspark-e	codegen	depth=30687	ttft=24.58s	pp=1248	tg=44.4	n=1200
+gsq-prod-dspark-e	codegen	depth=95641	ttft=102.80s	pp=930	tg=35.9	n=1200
+gsq-prod-dspark-e-nothink	streams=1	depth~0	aggregate_tg=102.0	per_stream=[101.9]	wall=11s
+# gsq-prod-dspark-e acceptance = 0.47375
+# 2026-11-29 21:48:50 speed gsq-prod-dspark-e mean_tg=52,2
+# 2026-11-29 21:48:59 up llama.cpp-prod Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf dspark-e0 c=131072 np=1 kv=q4_0 vram=21564 MiB
+gsq-prod-dspark-e0	codegen	depth=115	ttft=0.35s	pp=329	tg=49.5	n=1200
+gsq-prod-dspark-e0	chat	depth=120	ttft=0.25s	pp=488	tg=50.5	n=1200
+gsq-prod-dspark-e0	edit	depth=2471	ttft=1.86s	pp=1331	tg=59.8	n=1200
+gsq-prod-dspark-e0	codegen	depth=30688	ttft=24.61s	pp=1247	tg=45.4	n=1200
+gsq-prod-dspark-e0	codegen	depth=95642	ttft=102.94s	pp=929	tg=34.2	n=1200
+gsq-prod-dspark-e0-nothink	streams=1	depth~0	aggregate_tg=102.0	per_stream=[101.9]	wall=11s
+# gsq-prod-dspark-e0 acceptance = 0.47346
+# 2026-11-29 21:53:29 speed gsq-prod-dspark-e0 mean_tg=47,4
+# 2026-11-29 21:53:38 up llama.cpp-prod Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf dspark-a c=131072 np=1 kv=q4_0 vram=22060 MiB
+gsq-prod-dspark-a	codegen	depth=114	ttft=0.35s	pp=328	tg=54.4	n=1200
+gsq-prod-dspark-a	chat	depth=119	ttft=0.23s	pp=507	tg=64.2	n=1200
+gsq-prod-dspark-a	edit	depth=2470	ttft=1.85s	pp=1333	tg=74.9	n=1200
+gsq-prod-dspark-a	codegen	depth=30687	ttft=24.60s	pp=1247	tg=48.0	n=1200
+gsq-prod-dspark-a	codegen	depth=95641	ttft=102.92s	pp=929	tg=38.8	n=1200
+gsq-prod-dspark-a-nothink	streams=1	depth~0	aggregate_tg=113.7	per_stream=[113.6]	wall=10s
+# gsq-prod-dspark-a acceptance = 0.55408
+# 2026-11-29 21:57:50 speed gsq-prod-dspark-a mean_tg=55,6
+# 2026-11-29 21:57:59 up llama.cpp-prod Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf mtp3 c=131072 np=1 kv=q4_0 vram=16920 MiB
+gsq-prod-mtp3	codegen	depth=114	ttft=0.37s	pp=311	tg=62.6	n=1200
+gsq-prod-mtp3	chat	depth=119	ttft=0.23s	pp=513	tg=58.1	n=1200
+gsq-prod-mtp3	edit	depth=2470	ttft=1.88s	pp=1312	tg=68.1	n=1200
+gsq-prod-mtp3	codegen	depth=30687	ttft=25.41s	pp=1208	tg=50.5	n=1200
+gsq-prod-mtp3	codegen	depth=95641	ttft=107.36s	pp=891	tg=44.5	n=1200
+gsq-prod-mtp3-nothink	streams=1	depth~0	aggregate_tg=96.3	per_stream=[96.2]	wall=11s
+# gsq-prod-mtp3 acceptance = 0.84634
+# 2026-11-29 22:02:14 speed gsq-prod-mtp3 mean_tg=56,4
+# 2026-11-29 22:02:22 up llama.cpp-prod Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf mtp4 c=131072 np=1 kv=q4_0 vram=17070 MiB
+gsq-prod-mtp4	codegen	depth=114	ttft=0.36s	pp=316	tg=70.2	n=1200
+gsq-prod-mtp4	chat	depth=119	ttft=0.23s	pp=514	tg=61.1	n=1200
+gsq-prod-mtp4	edit	depth=2470	ttft=1.88s	pp=1315	tg=74.1	n=1200
+gsq-prod-mtp4	codegen	depth=30687	ttft=25.40s	pp=1208	tg=52.9	n=1200
+gsq-prod-mtp4	codegen	depth=95641	ttft=107.39s	pp=891	tg=40.9	n=1200
+gsq-prod-mtp4-nothink	streams=1	depth~0	aggregate_tg=100.9	per_stream=[100.8]	wall=11s
+# gsq-prod-mtp4 acceptance = 0.73617
+# 2026-11-29 22:06:33 speed gsq-prod-mtp4 mean_tg=59,4
+# 2026-11-29 22:06:42 up llama.cpp-next Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf dflash2 c=131072 np=1 kv=q4_0 vram=17294 MiB
+gsq-next-dflash2	codegen	depth=113	ttft=0.37s	pp=303	tg=66.2	n=1200
+gsq-next-dflash2	chat	depth=118	ttft=0.26s	pp=456	tg=63.2	n=1200
+gsq-next-dflash2	edit	depth=2469	ttft=1.91s	pp=1295	tg=83.9	n=1200
+gsq-next-dflash2	codegen	depth=30686	ttft=24.83s	pp=1236	tg=60.8	n=1200
+gsq-next-dflash2	codegen	depth=95640	ttft=103.79s	pp=922	tg=39.9	n=1200
+gsq-next-dflash2-nothink	streams=1	depth~0	aggregate_tg=155.5	per_stream=[155.4]	wall=7s
+# gsq-next-dflash2 acceptance = 0.73810
+# 2026-11-29 22:10:41 speed gsq-next-dflash2 mean_tg=62,2
+# 2026-11-29 22:10:50 up llama.cpp-next Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf dspark-e c=131072 np=1 kv=q4_0 vram=20544 MiB
+gsq-next-dspark-e	codegen	depth=113	ttft=0.37s	pp=305	tg=58.5	n=1200
+gsq-next-dspark-e	chat	depth=118	ttft=0.26s	pp=459	tg=52.9	n=1200
+gsq-next-dspark-e	edit	depth=2469	ttft=1.89s	pp=1308	tg=62.9	n=1200
+gsq-next-dspark-e	codegen	depth=30686	ttft=24.82s	pp=1236	tg=50.1	n=1200
+gsq-next-dspark-e	codegen	depth=95640	ttft=103.93s	pp=920	tg=36.3	n=1200
+gsq-next-dspark-e-nothink	streams=1	depth~0	aggregate_tg=104.3	per_stream=[104.1]	wall=11s
+# gsq-next-dspark-e acceptance = 0.46671
+# 2026-11-29 22:15:11 speed gsq-next-dspark-e mean_tg=51,6
+# 2026-11-29 22:15:20 up llama.cpp-next Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf dspark-e0 c=131072 np=1 kv=q4_0 vram=20544 MiB
+gsq-next-dspark-e0	codegen	depth=114	ttft=0.38s	pp=304	tg=54.6	n=1200
+gsq-next-dspark-e0	chat	depth=119	ttft=0.26s	pp=455	tg=60.4	n=1200
+gsq-next-dspark-e0	edit	depth=2470	ttft=1.89s	pp=1305	tg=64.4	n=1200
+gsq-next-dspark-e0	codegen	depth=30687	ttft=24.86s	pp=1235	tg=51.4	n=1200
+gsq-next-dspark-e0	codegen	depth=95641	ttft=103.94s	pp=920	tg=35.7	n=1200
+gsq-next-dspark-e0-nothink	streams=1	depth~0	aggregate_tg=113.3	per_stream=[113.2]	wall=10s
+# gsq-next-dspark-e0 acceptance = 0.51992
+# 2026-11-29 22:19:39 speed gsq-next-dspark-e0 mean_tg=52,8
+# 2026-11-29 22:19:47 up llama.cpp-next Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf dspark-a c=131072 np=1 kv=q4_0 vram=21040 MiB
+gsq-next-dspark-a	codegen	depth=113	ttft=0.37s	pp=306	tg=63.3	n=1200
+gsq-next-dspark-a	chat	depth=118	ttft=0.26s	pp=458	tg=57.6	n=1200
+gsq-next-dspark-a	edit	depth=2469	ttft=1.89s	pp=1306	tg=79.5	n=1200
+gsq-next-dspark-a	codegen	depth=30686	ttft=24.87s	pp=1234	tg=50.1	n=1200
+gsq-next-dspark-a	codegen	depth=95640	ttft=103.98s	pp=920	tg=44.3	n=1200
+gsq-next-dspark-a-nothink	streams=1	depth~0	aggregate_tg=125.5	per_stream=[125.4]	wall=9s
+# gsq-next-dspark-a acceptance = 0.60615
+# 2026-11-29 22:23:54 speed gsq-next-dspark-a mean_tg=58,6
+# 2026-11-29 22:24:02 up llama.cpp-next Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf mtp3 c=131072 np=1 kv=q4_0 vram=16484 MiB
+gsq-next-mtp3	codegen	depth=113	ttft=0.38s	pp=298	tg=70.5	n=1200
+gsq-next-mtp3	chat	depth=118	ttft=0.25s	pp=476	tg=63.1	n=1200
+gsq-next-mtp3	edit	depth=2469	ttft=1.91s	pp=1295	tg=71.5	n=1200
+gsq-next-mtp3	codegen	depth=30686	ttft=25.64s	pp=1197	tg=52.6	n=1200
+gsq-next-mtp3	codegen	depth=95640	ttft=108.40s	pp=882	tg=40.4	n=1200
+gsq-next-mtp3-nothink	streams=1	depth~0	aggregate_tg=98.7	per_stream=[98.6]	wall=11s
+# gsq-next-mtp3 acceptance = 0.84019
+# 2026-11-29 22:28:15 speed gsq-next-mtp3 mean_tg=59,2
+# 2026-11-29 22:28:24 up llama.cpp-next Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf mtp4 c=131072 np=1 kv=q4_0 vram=16488 MiB
+gsq-next-mtp4	codegen	depth=113	ttft=0.38s	pp=300	tg=75.9	n=1200
+gsq-next-mtp4	chat	depth=118	ttft=0.25s	pp=478	tg=74.3	n=1200
+gsq-next-mtp4	edit	depth=2469	ttft=1.91s	pp=1294	tg=80.7	n=1200
+gsq-next-mtp4	codegen	depth=30686	ttft=25.61s	pp=1198	tg=49.7	n=1200
+gsq-next-mtp4	codegen	depth=95640	ttft=108.26s	pp=883	tg=42.6	n=1200
+gsq-next-mtp4-nothink	streams=1	depth~0	aggregate_tg=108.1	per_stream=[108.0]	wall=10s
+# gsq-next-mtp4 acceptance = 0.77675
+# 2026-11-29 22:32:29 speed gsq-next-mtp4 mean_tg=64,0
+# 2026-11-29 22:32:46 up llama.cpp-next Qwen3.8-27B-UD-Q4_K_XL.gguf dflash2 c=131072 np=1 kv=q4_0 vram=22186 MiB
+udq4-next-dflash2	codegen	depth=114	ttft=0.45s	pp=251	tg=75.8	n=1200
+udq4-next-dflash2	chat	depth=119	ttft=0.29s	pp=412	tg=76.4	n=1200
+udq4-next-dflash2	edit	depth=2470	ttft=2.11s	pp=1171	tg=93.1	n=1200
+udq4-next-dflash2	codegen	depth=30687	ttft=24.64s	pp=1245	tg=67.5	n=1200
+udq4-next-dflash2	codegen	depth=95641	ttft=103.23s	pp=926	tg=59.8	n=1200
+# 2026-11-29 22:36:19 speed udq4-next-dflash2 mean_tg=74,0
+# 2026-11-29 22:36:19 BEST prod dflash2 mean_tg=68,6
+# 2026-11-29 22:36:31 up llama.cpp-prod Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf dflash2 c=262144 np=1 kv=q4_0 vram=22282 MiB
+# 2026-11-29 22:52:57 stress ctx=262144 rc=0 minfree=1498 PASS ctx=262144 max_prompt=185127 minfree=1498 pid=pid:53348
+# 2026-11-29 22:52:57 vision answer: ['Red'] tool answer: [{'path': 'main.py'}] 
+# 2026-11-29 22:52:57 CTX CHOSEN 262144
+# 2026-11-29 22:53:07 up llama.cpp-prod Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf dflash2 c=262144 np=2 kv=q4_0 vram=23400 MiB
+# 2026-11-29 22:53:07 np2 ctx=262144
+gsq-np2	streams=1	depth~0	aggregate_tg=151.5	per_stream=[151.4]	wall=7s
+gsq-np2	streams=2	depth~0	aggregate_tg=203.4	per_stream=[105.9, 101.6]	wall=10s
+gsq-np2	streams=1	depth~30000	aggregate_tg=114.2	per_stream=[114.0]	wall=32s
+gsq-np2	streams=2	depth~30000	aggregate_tg=60.9	per_stream=[31.7, 84.1]	wall=59s
+# 2026-11-29 23:25:59 bfcl gsq-iq3s-1 rc=0 slot=65536 Mean: 0.789
+# 2026-11-30 01:41:00 start (was llama-qwen) prod=80325823d next=f6d944f6d
+# 2026-11-30 01:41:06 resume: speed sweep already done, BEST prod dflash2
+# 2026-11-30 01:41:06 resume: ctx already chosen 262144
+# 2026-11-30 01:41:18 up llama.cpp-prod Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf dflash2 c=262144 np=2 kv=q4_0 vram=23400 MiB
+# 2026-11-30 01:41:18 np2 ctx=262144
+gsq-np2	streams=1	depth~0	aggregate_tg=154.1	per_stream=[153.9]	wall=7s
+gsq-np2	streams=2	depth~0	aggregate_tg=204.4	per_stream=[102.5, 102.1]	wall=10s
+gsq-np2	streams=1	depth~30000	aggregate_tg=111.7	per_stream=[111.6]	wall=31s
+gsq-np2	streams=2	depth~30000	aggregate_tg=61.4	per_stream=[31.4, 85.0]	wall=58s
+# 2026-11-30 02:17:36 bfcl gsq-iq3s-2 rc=0 slot=65536 Mean: 0.789
+# 2026-11-30 02:49:52 bfcl gsq-iq3s-3 rc=0 slot=65536 Mean: 0.805
+# 2026-11-30 03:32:31 humaneval rc=0 02:49:52 humaneval: 0 done, 164 to do
+# 2026-11-30 03:32:39 up llama.cpp-prod Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf dflash2 c=262144 np=1 kv=q4_0 vram=22282 MiB
+gsq	depth=17443	trial=0	recall=8/8	extra=0	14s
+gsq	depth=14964	trial=1	recall=8/8	extra=0	12s
+gsq	depth=47254	trial=2	recall=8/8	extra=0	42s
+# gsq depth~16000 recall=24/24
+gsq	depth=29258	trial=0	recall=8/8	extra=0	25s
+gsq	depth=61699	trial=1	recall=8/8	extra=0	59s
+gsq	depth=30631	trial=2	recall=8/8	extra=0	26s
+# gsq depth~32000 recall=24/24
+gsq	depth=60044	trial=0	recall=8/8	extra=0	57s
+gsq	depth=60381	trial=1	recall=8/8	extra=0	57s
+gsq	depth=59807	trial=2	recall=8/8	extra=0	56s
+# gsq depth~64000 recall=24/24
+gsq	depth=252926	trial=0	recall=8/8	extra=0	445s
+gsq	depth=99009	trial=1	recall=8/8	extra=0	110s
+gsq	depth=92544	trial=2	recall=8/8	extra=0	100s
+# gsq depth~100000 recall=24/24
+gsq	depth=140049	trial=0	recall=8/8	extra=0	179s
+gsq	depth=143403	trial=1	recall=8/8	extra=0	185s
+gsq	depth=148935	trial=2	recall=8/8	extra=0	196s
+# gsq depth~150000 recall=24/24
+gsq	depth=176925	trial=0	recall=8/8	extra=0	253s
+gsq	depth=238970	trial=1	recall=8/8	extra=0	407s
+gsq	depth=242133	trial=2	recall=8/8	extra=0	416s
+# gsq depth~254144 recall=24/24
+# 2026-11-30 04:28:04 gsq chartqa relaxed_acc=160/200
+# 2026-11-30 04:28:08 DONE

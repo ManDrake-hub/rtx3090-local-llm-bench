@@ -1,0 +1,47 @@
+# 2026-11-30 14:31:56 SKIP: no LLM unit active
+# 2026-11-30 20:19:18 start (was llama-qwen) image=ghcr.io/iamwavecut/ninfer-all@sha256:ea40f5dff584ce4faf8d93fc7f4977c354412493d68e6815fe72e
+# 2026-11-30 20:19:39 ni-mtp3 up ctx=131072 kv=rk8v4 spec=mtp/3 conc=1 vram=17114 MiB
+ni-mtp3	codegen	depth=111	ttft=0.33s	pp=337	tg=94.5	n=1200
+ni-mtp3	chat	depth=116	ttft=0.13s	pp=870	tg=91.7	n=1200
+ni-mtp3	edit	depth=2467	ttft=1.54s	pp=1604	tg=101.7	n=1200
+ni-mtp3	codegen	depth=30684	ttft=19.86s	pp=1545	tg=91.5	n=1200
+ni-mtp3	codegen	depth=95638	ttft=74.20s	pp=1289	tg=71.7	n=1200
+ni-mtp3-nothink	streams=1	depth~0	aggregate_tg=136.5	per_stream=[136.4]	wall=8s
+ni-mtp3-nothink	streams=1	depth~30000	aggregate_tg=122.4	per_stream=[122.2]	wall=27s
+# 2026-11-30 20:22:56 speed ni-mtp3 mean_tg=89.6
+# 2026-11-30 20:23:13 ni-dflash25 up ctx=131072 kv=rk8v4 spec=dflash2/5 conc=1 vram=18982 MiB
+ni-dflash25	codegen	depth=112	ttft=0.31s	pp=356	tg=101.8	n=1200
+ni-dflash25	chat	depth=117	ttft=0.13s	pp=873	tg=97.3	n=1200
+ni-dflash25	edit	depth=2468	ttft=1.56s	pp=1580	tg=107.9	n=1200
+ni-dflash25	codegen	depth=30685	ttft=20.15s	pp=1523	tg=99.0	n=1200
+ni-dflash25	codegen	depth=95639	ttft=74.98s	pp=1276	tg=74.7	n=1200
+ni-dflash25-nothink	streams=1	depth~0	aggregate_tg=158.7	per_stream=[158.5]	wall=6s
+ni-dflash25-nothink	streams=1	depth~30000	aggregate_tg=132.6	per_stream=[132.4]	wall=26s
+# 2026-11-30 20:26:26 speed ni-dflash25 mean_tg=95.6
+# 2026-11-30 20:26:26 BEST dflash2 5 mean_tg=95.6
+# 2026-11-30 20:26:43 ni-ctx262144 up ctx=262144 kv=rk8v4 spec=dflash2/5 conc=1 vram=22246 MiB
+# 2026-11-30 20:27:48 stress ctx=262144 rc=1 minfree=? 
+# 2026-11-30 20:27:48 
+# 2026-11-30 20:28:05 ni-ctx196608 up ctx=196608 kv=rk8v4 spec=dflash2/5 conc=1 vram=20614 MiB
+# 2026-11-30 20:29:10 stress ctx=196608 rc=1 minfree=? 
+# 2026-11-30 20:29:10 
+# 2026-11-30 20:29:27 ni-ctx147456 up ctx=147456 kv=rk8v4 spec=dflash2/5 conc=1 vram=19390 MiB
+# 2026-11-30 20:30:33 stress ctx=147456 rc=1 minfree=? 
+# 2026-11-30 20:30:33 
+# 2026-11-30 20:30:33 CTX CHOSEN 131072
+# 2026-11-30 20:30:45 ni-bfcl FAIL boot: 2026-11-30 19:30:40.690  ERROR requested Engine runtime reservation requires 10483341825 bytes, but only 10290069504 bytes are available for runtime capacity
+# 2026-11-30 20:30:48 DONE
+# 2026-11-30 21:01:03 start (was llama-qwen) image=ghcr.io/iamwavecut/ninfer-all@sha256:ea40f5dff584ce4faf8d93fc7f4977c354412493d68e6815fe72e
+# 2026-11-30 21:01:09 speed skipped, reuse BEST dflash2 5
+# 2026-11-30 21:01:09 BEST dflash2 5 mean_tg=95.6
+# 2026-11-30 21:01:25 ni-ctx262144 up ctx=262144 kv=rk8v4 spec=dflash2/5 conc=1 vram=22246 MiB
+# 2026-11-30 21:08:31 stress ctx=262144 rc=0 minfree=1828 PASS ctx=262144 max_prompt=185176 minfree=1828 pid=2026-11-30T20:01:12.521579953Z/0
+# 2026-11-30 21:08:31 vision answer: ['Red'] tool answer: [{'path': 'main.py'}] 
+# 2026-11-30 21:08:31 CTX CHOSEN 262144
+# 2026-11-30 21:08:43 ni-bfcl FAIL boot: 2026-11-30 20:08:39.048  ERROR requested Engine runtime reservation requires 17328462337 bytes, but only 10290069504 bytes are available for runtime capacity
+# 2026-11-30 21:08:59 ni-bfcl1 up ctx=262144 kv=rk8v4 spec=dflash2/5 conc=1 vram=22246 MiB
+ni-np2	streams=1	depth~0	aggregate_tg=156.9	per_stream=[156.8]	wall=6s
+ni-np2	streams=2	depth~0	aggregate_tg=147.5	per_stream=[166.5, 133.2]	wall=14s
+ni-np2	streams=1	depth~30000	aggregate_tg=146.6	per_stream=[146.5]	wall=26s
+ni-np2	streams=2	depth~30000	aggregate_tg=61.8	per_stream=[146.9, 147.1]	wall=51s
+# 2026-11-30 21:50:34 bfcl ninfer-gsq-1 rc=0 Mean: 0.772

@@ -1,0 +1,11 @@
+# 2026-11-30 20:32:11 SKIP: no LLM unit active
+# 2026-11-30 21:51:39 ctx163 start
+# 2026-11-30 21:54:31 hq-d2-163840-kv6.6 up max_len=163840 vram=23004 MiB power_limit=350.00 W
+# [effective-config] MAX_LEN=163840 MAX_SEQS=2
+# [effective-config] VLLM_API_KEY=unset api_key.txt=absent
+# (EngineCore pid=958) INFO 11-30 20:54:14 [kv_cache_utils.py:1150] GPU KV cache size: 181,632 tokens, Maximum concurrency for 163,840 tokens per request: 1.11x
+# 2026-11-30 21:56:19 hq-d2-163840-kv6.6 chartqa relaxed_acc=165/200
+# 2026-11-30 22:02:35 stress hq-d2-163840-kv6.6 rc=0 PASS ctx=163840 max_prompt=154537 minfree=598 pid=2026-11-30T20:51:48.139086476Z/0
+# 2026-11-30 22:02:35 vision answer: ['\n\nRed'] tool answer: [{'path': 'main.py'}] 
+# 2026-11-30 22:02:35 CHOSEN hq-d2-163840-kv6.6 minfree=598
+# 2026-11-30 22:02:39 ctx163 DONE

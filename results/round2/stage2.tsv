@@ -1,0 +1,32 @@
+# 2026-11-24 17:45:10 stage 2 start (was llama-qwen-heretic)
+# 2026-11-24 17:45:36 server FAIL Qwen3.8-27B-UD-Q4_K_XL.gguf c=131072 np=2 kv=q4_0: 0.15.066.895 E srv  server_run_i: exiting due to model loading error
+# 2026-11-24 17:45:54 up Qwen3.8-27B-UD-Q4_K_XL.gguf c=114688 np=2 kv=q4_0 vram=23868 MiB
+# 2026-11-24 17:45:54 base np2 ctx=114688
+# power: sudo not allowed, skipped
+base-np2	streams=1	depth~0	aggregate_tg=148.6	per_stream=[148.4]	wall=7s
+base-np2	streams=2	depth~0	aggregate_tg=156.0	per_stream=[84.2, 77.9]	wall=13s
+base-np2	streams=1	depth~30000	aggregate_tg=116.3	per_stream=[116.2]	wall=33s
+base-np2	streams=2	depth~30000	aggregate_tg=53.5	per_stream=[27.9, 67.1]	wall=65s
+# 2026-11-24 18:32:02 bfcl r2-base-prod-2 rc=0 Mean: 0.813
+# 2026-11-24 19:14:58 bfcl r2-base-prod-3 rc=0 Mean: 0.821
+# 2026-11-24 19:15:21 up Qwen3.8-27B-Heretic-RVN-Q4_K_M-multilingual-mtp.gguf c=131072 np=2 kv=q4_0 vram=23726 MiB
+# 2026-11-24 20:07:53 bfcl r2-heretic-prod-2 rc=0 Mean: 0.756
+# 2026-11-24 20:58:18 bfcl r2-heretic-prod-3 rc=0 Mean: 0.780
+# 2026-11-24 20:58:40 server FAIL Qwen3.8-27B-UD-Q4_K_XL.gguf c=131072 np=2 kv=q8_0: 0.15.781.605 E srv  server_run_i: exiting due to model loading error
+# 2026-11-24 20:58:52 server FAIL Qwen3.8-27B-UD-Q4_K_XL.gguf c=114688 np=2 kv=q8_0: 0.07.354.436 E srv  server_run_i: exiting due to model loading error
+# 2026-11-24 20:59:07 up Qwen3.8-27B-UD-Q4_K_XL.gguf c=98304 np=2 kv=q8_0 vram=23948 MiB
+# 2026-11-24 21:40:44 bfcl r2-base-q8kv-1 rc=0 Mean: 0.789
+# 2026-11-24 22:18:58 bfcl r2-base-q8kv-2 rc=0 Mean: 0.797
+# 2026-11-24 22:19:16 server FAIL Qwen3.8-27B-UD-Q4_K_XL.gguf c=131072 np=2 kv=q4_0: 0.12.355.285 E srv  server_run_i: exiting due to model loading error
+# 2026-11-24 22:19:31 up Qwen3.8-27B-UD-Q4_K_XL.gguf c=114688 np=2 kv=q4_0 vram=23868 MiB
+# 2026-11-25 03:31:17 tbench2 r2-base-prod rc=0 Mean: 0.429
+# 2026-11-25 03:31:40 up Qwen3.8-27B-Heretic-RVN-Q4_K_M-multilingual-mtp.gguf c=131072 np=2 kv=q4_0 vram=23726 MiB
+# 2026-11-25 03:45:19 restored llama-qwen-heretic
+# 2026-11-25 05:48:13 restored llama-qwen-heretic
+# 2026-11-29 23:29:18 restored llama-qwen
+# 2026-11-30 04:28:16 restored llama-qwen
+# 2026-11-30 08:13:34 restored llama-qwen
+# 2026-11-30 14:31:56 SKIP: no LLM unit active (game mode?)
+# 2026-11-30 20:19:18 restored llama-qwen
+# 2026-11-30 21:50:49 restored llama-qwen
+# 2026-11-30 22:02:47 restored llama-qwen
