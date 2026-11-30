@@ -11,6 +11,23 @@ KF = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--key-file=")),
 KEY = open(KF).read().strip() if KF else None
 
 
+def keep_last_image(msgs):
+    """vLLM here accepts one image per prompt (--limit-mm-per-prompt): keep the newest image, older ones become text."""
+    seen = [False]
+    def walk(parts):
+        if not isinstance(parts, list): return
+        for i in range(len(parts) - 1, -1, -1):
+            p = parts[i]
+            if not isinstance(p, dict): continue
+            if p.get('type') in ('image_url', 'image', 'input_image'):
+                if seen[0]: parts[i] = {'type': 'text', 'text': '[image omitted]'}
+                seen[0] = True
+            elif isinstance(p.get('content'), list):  # Anthropic tool_result
+                walk(p['content'])
+    for m in reversed(msgs):
+        if isinstance(m, dict): walk(m.get('content'))
+
+
 class H(BaseHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
     def log_message(self, *a): pass
@@ -29,6 +46,7 @@ class H(BaseHTTPRequestHandler):
             try:
                 o = json.loads(body)
                 o['model'] = NAME
+                if isinstance(o.get('messages'), list): keep_last_image(o['messages'])
                 stream = bool(o.get('stream'))
                 body = json.dumps(o).encode()
             except Exception:
