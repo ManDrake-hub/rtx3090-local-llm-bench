@@ -2,7 +2,7 @@
 """127.0.0.1:<listen> -> vLLM container. Rewrites model name (--model=NAME), maps `reasoning` -> `reasoning_content`,
 and (like agentic/proxy.py) copies reasoning into empty content only on the --fill port.
 Usage: adapter.py <listen> <upstream host:port> [--fill] [--host=0.0.0.0] [--key-file=PATH]"""
-import json, sys, urllib.request, urllib.error
+import json, re, sys, urllib.request, urllib.error
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 LISTEN, UP, FILL = int(sys.argv[1]), sys.argv[2], '--fill' in sys.argv
 NAME = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--model=")), "x")
@@ -28,6 +28,39 @@ def keep_last_image(msgs):
         if isinstance(m, dict): walk(m.get('content'))
 
 
+LOOKAROUND = re.compile(r'\(\?<?[=!]')
+MSG_TYPES = {'text', 'image', 'image_url', 'input_image', 'tool_use', 'tool_result', 'thinking', 'redacted_thinking'}
+
+
+def strip_patterns(x):
+    """xgrammar (vLLM tool-call grammar) rejects regex lookaround in JSON-schema "pattern": drop those patterns."""
+    if isinstance(x, dict):
+        if isinstance(x.get('pattern'), str) and LOOKAROUND.search(x['pattern']): x.pop('pattern')
+        for v in x.values(): strip_patterns(v)
+    elif isinstance(x, list):
+        for v in x: strip_patterns(v)
+
+
+def as_text(b):
+    if b.get('type') == 'tool_reference' and b.get('tool_name'): return {'type': 'text', 'text': f"Tool loaded: {b['tool_name']}"}
+    return {'type': 'text', 'text': json.dumps(b, ensure_ascii=False)}
+
+
+def normalize(o):
+    """Anthropic content blocks the model's chat template does not know (tool_reference, document, server tool
+    results...) become text, like the llama.cpp template did; tool schemas lose unsupported regex patterns."""
+    for t in o.get('tools') or []:
+        if isinstance(t, dict): strip_patterns(t.get('input_schema') or (t.get('function') or {}).get('parameters'))
+    for m in o.get('messages') or []:
+        c = m.get('content') if isinstance(m, dict) else None
+        if not isinstance(c, list): continue
+        for i, b in enumerate(c):
+            if not isinstance(b, dict): continue
+            if b.get('type') not in MSG_TYPES: c[i] = as_text(b)
+            elif b.get('type') == 'tool_result' and isinstance(b.get('content'), list):
+                b['content'] = [x if not isinstance(x, dict) or x.get('type') in ('text', 'image') else as_text(x) for x in b['content']]
+
+
 class H(BaseHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
     def log_message(self, *a): pass
@@ -47,6 +80,7 @@ class H(BaseHTTPRequestHandler):
                 o = json.loads(body)
                 o['model'] = NAME
                 if isinstance(o.get('messages'), list): keep_last_image(o['messages'])
+                normalize(o)
                 stream = bool(o.get('stream'))
                 body = json.dumps(o).encode()
             except Exception:
